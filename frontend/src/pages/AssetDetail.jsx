@@ -26,7 +26,7 @@ export default function AssetDetail() {
         <div className="absolute -right-20 -top-20 w-80 h-80 bg-white/5 rounded-full"></div>
         <div className="relative flex items-start gap-6">
           {asset.image_url ? (
-            <img src={`http://localhost:5000${asset.image_url}`} alt="" className="w-32 h-32 rounded-2xl object-cover border-4 border-white/20 shadow-2xl" />
+            <img src={`${import.meta.env.VITE_API_URL?.replace('/api', '') || 'http://localhost:5000'}${asset.image_url}`} alt="" className="w-32 h-32 rounded-2xl object-cover border-4 border-white/20 shadow-2xl" />
           ) : (
             <div className="w-32 h-32 rounded-2xl bg-white/10 flex items-center justify-center text-5xl font-black backdrop-blur">
               {asset.name.charAt(0)}

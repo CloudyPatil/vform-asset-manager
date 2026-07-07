@@ -128,7 +128,7 @@ export default function Assets() {
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-3">
                       {a.image_url ? (
-                        <img src={`http://localhost:5000${a.image_url}`} alt="" className="w-11 h-11 rounded-xl object-cover border-2 border-gray-100 shadow-sm" />
+                        <img src={`${import.meta.env.VITE_API_URL?.replace('/api', '') || 'http://localhost:5000'}${a.image_url}`} alt="" className="w-11 h-11 rounded-xl object-cover border-2 border-gray-100 shadow-sm" />
                       ) : (
                         <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-primary-light to-white flex items-center justify-center text-primary font-black border border-primary/10">
                           {a.name.charAt(0)}
